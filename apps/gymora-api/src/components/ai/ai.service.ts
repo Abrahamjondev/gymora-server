@@ -29,8 +29,8 @@ export class AiService {
 		const apiKey = this.configService.get<string>('GROQ_API_KEY');
 		if (!apiKey) throw new BadRequestException('GROQ_API_KEY is not configured');
 
-		// Use groq vision-capable model
-		const model = 'meta-llama/llama-4-scout-17b-16e-instruct';
+		// Groq vision-capable model (configurable; Groq retires models over time)
+		const model = this.configService.get<string>('GROQ_MODEL') || 'qwen/qwen3.8-27b';
 		const base64Image = imageBuffer.toString('base64');
 		const dataUrl = `data:${mimetype};base64,${base64Image}`;
 
